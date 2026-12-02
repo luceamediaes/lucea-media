@@ -392,6 +392,20 @@ body{background:radial-gradient(1200px 800px at 80% 0%,#1c3a2e,transparent 60%),
 @keyframes sparkRise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.85}80%{opacity:.5}100%{transform:translate3d(var(--drift),-105vh,0);opacity:0}}
 #inicio>.wrap{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.sparks{display:none}}
+.fab{position:fixed;right:22px;bottom:22px;z-index:150;font-family:var(--sans)}
+.fab>button{width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:var(--amb);color:#12241d;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px -8px rgba(245,199,126,.55),0 0 0 6px rgba(245,199,126,.12);transition:transform .25s var(--e)}
+.fab>button:hover{transform:scale(1.06)}
+.fab>button svg{width:26px;height:26px}.fab>button .x{display:none}
+.fab.open>button .o{display:none}.fab.open>button .x{display:block}
+.fab .pnl{position:absolute;right:0;bottom:76px;width:300px;padding:18px;border-radius:24px;background:rgba(13,26,21,.97);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line2),0 30px 60px -20px rgba(0,0,0,.7);opacity:0;transform:translateY(10px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity .25s,transform .25s var(--e)}
+.fab.open .pnl{opacity:1;transform:none;pointer-events:auto}
+.fab .pnl h4{margin:4px 6px 2px;font:400 26px var(--serif);color:var(--tx)}.fab .pnl p{margin:0 6px 12px;font-size:13.5px;color:var(--mu)}
+.fab .pnl a{display:flex;align-items:center;gap:14px;padding:11px 10px;border-radius:16px;text-decoration:none;color:var(--tx);transition:background .2s}
+.fab .pnl a:hover{background:rgba(255,255,255,.06)}
+.fab .pnl a i{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(245,199,126,.14);color:var(--amb)}
+.fab .pnl a i svg{width:20px;height:20px}
+.fab .pnl a b{display:block;font-weight:600;font-size:15px}.fab .pnl a small{display:block;font-size:12.5px;color:var(--mu)}
+@media(max-width:600px){.fab{right:14px;bottom:14px}.fab .pnl{width:calc(100vw - 28px)}}
 </style>
 </head>
 <body>
@@ -737,6 +751,24 @@ document.getElementById('ckOpen').onclick=function(e){e.preventDefault();ck.hidd
 var l=document.createElement('div');l.className='sparks';l.setAttribute('aria-hidden','true');
 for(var i=0;i<26;i++){var s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.setProperty('--size',(1+Math.random()*2.5)+'px');s.style.setProperty('--drift',((Math.random()-.5)*80)+'px');l.appendChild(s)}
 h.insertBefore(l,h.firstChild)})();
+</script>
+<div class="fab" id="lmFab">
+  <div class="pnl" role="dialog" aria-label="Contactar">
+    <h4>¿Hablamos?</h4><p>Te respondemos lo antes posible.</p>
+    <a href="https://api.leadconnectorhq.com/widget/booking/J47klrLIP7jcQ3rkrOHu" target="_blank" rel="noopener" data-contact><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></i><span><b>Reservar llamada</b><small>Elige día y hora</small></span></a>
+    <a href="mailto:luceamediaes@gmail.com" data-contact><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></i><span><b>Escríbenos</b><small>luceamediaes@gmail.com</small></span></a>
+    <a href="#contacto" data-fabclose><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></i><span><b>Formulario</b><small>Te contactamos nosotros</small></span></a>
+  </div>
+  <button type="button" aria-expanded="false" aria-label="Contactar"><span class="o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><span class="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span></button>
+</div>
+<script>
+(function(){var f=document.getElementById('lmFab'),b=f.querySelector('button');
+function t(o){f.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar':'Contactar')}
+b.onclick=function(){t(!f.classList.contains('open'))};
+f.querySelectorAll('[data-fabclose]').forEach(function(a){a.onclick=function(){t(false)}});
+f.querySelectorAll('[data-contact]').forEach(function(a){a.addEventListener('click',function(){window.fbq&&fbq('track','Contact')})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')t(false)});
+document.addEventListener('click',function(e){if(!f.contains(e.target))t(false)});})();
 </script>
 </body>
 </html>
