@@ -383,6 +383,11 @@ body{background:radial-gradient(1200px 800px at 80% 0%,#1c3a2e,transparent 60%),
 @media(max-width:980px){.rates{grid-template-columns:1fr}.rr .pc{width:92px;font-size:42px}}
 .lang{display:flex;gap:2px;margin-left:6px;padding:3px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}.lang span,.lang a{font:600 12px var(--sans);letter-spacing:.06em;padding:6px 10px;border-radius:999px;text-decoration:none;color:var(--mu)}.lang .on{background:rgba(255,255,255,.08);color:var(--tx)}.lang a:hover{color:var(--amb2)}
 .ck{position:fixed;left:20px;bottom:20px;z-index:200;max-width:440px;padding:20px 22px;border-radius:20px;background:rgba(13,26,21,.96);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line2),0 30px 60px -20px rgba(0,0,0,.7);font-size:14.5px}.ck[hidden]{display:none}.ck p{margin:0 0 14px;color:var(--mu)}.ck p b{color:var(--tx)}.ck div{display:flex;gap:10px;justify-content:flex-end}.ck button{font:600 14px var(--sans);padding:10px 16px;border-radius:999px;border:0;cursor:pointer;background:rgba(255,255,255,.06);color:var(--tx);box-shadow:inset 0 0 0 1px var(--line2)}.ck button.y{background:var(--amb);color:#12241d;box-shadow:none}@media(max-width:600px){.ck{left:12px;right:12px;bottom:12px}}
+.sparks{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sparks i{position:absolute;bottom:-10px;width:var(--size);height:var(--size);border-radius:50%;background:#ead7a4;box-shadow:0 0 8px 2px rgba(234,215,164,.55);opacity:0;animation:sparkRise linear infinite}
+@keyframes sparkRise{0%{transform:translate3d(0,0,0);opacity:0}12%{opacity:.85}80%{opacity:.5}100%{transform:translate3d(var(--drift),-105vh,0);opacity:0}}
+#inicio>.wrap{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.sparks{display:none}}
 </style>
 </head>
 <body>
@@ -739,6 +744,13 @@ window.luceaConsent=get();if(!window.luceaConsent)ck.hidden=false;
 document.getElementById('ckYes').onclick=function(){set('accepted')};
 document.getElementById('ckNo').onclick=function(){set('rejected')};
 document.getElementById('ckOpen').onclick=function(e){e.preventDefault();ck.hidden=false};})();
+</script>
+<script>
+/* złote iskry / chispas doradas en la portada */
+(function(){var h=document.getElementById('inicio');if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var l=document.createElement('div');l.className='sparks';l.setAttribute('aria-hidden','true');
+for(var i=0;i<26;i++){var s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=(9+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.setProperty('--size',(1+Math.random()*2.5)+'px');s.style.setProperty('--drift',((Math.random()-.5)*80)+'px');l.appendChild(s)}
+h.insertBefore(l,h.firstChild)})();
 </script>
 </body>
 </html>
