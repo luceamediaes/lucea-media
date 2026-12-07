@@ -406,6 +406,31 @@ body{background:radial-gradient(1200px 800px at 80% 0%,#1c3a2e,transparent 60%),
 .fab .pnl a i svg{width:20px;height:20px}
 .fab .pnl a b{display:block;font-weight:600;font-size:15px}.fab .pnl a small{display:block;font-size:12.5px;color:var(--mu)}
 @media(max-width:600px){.fab{right:14px;bottom:14px}.fab .pnl{width:calc(100vw - 28px)}}
+/* Opiniones de clientes */
+#opiniones[hidden],#navOp[hidden]{display:none}
+.opl{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:0 auto 40px;max-width:1100px}
+.opl[hidden]{display:none}
+.opc{flex:0 1 340px;margin:0;padding:26px 26px 22px;border-radius:22px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
+.opc .ops{color:var(--amb);font-size:20px;letter-spacing:2px}
+.opc blockquote{margin:12px 0 14px;color:#e4dccb;font-size:16px;white-space:pre-line}
+.opc figcaption{font:500 14px var(--sans);color:var(--mu)}
+.opbox{max-width:680px;margin:0 auto}
+.opf{padding:34px 32px;border-radius:28px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
+.opf label{display:block;font:500 14px var(--sans);color:var(--mu);margin-bottom:16px}
+.opf input:not([type=radio]),.opf textarea{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:14px 16px;border-radius:14px;border:0;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line2);color:var(--tx);font:400 16px var(--sans);resize:vertical}
+.opf input:focus,.opf textarea:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--amb)}
+.opf button{border:0;cursor:pointer;margin-top:6px}.opf button[disabled]{opacity:.6;cursor:wait}
+.opf .stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px;margin-top:8px;border:0;padding:0}
+.opf .stars input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.opf .stars label{margin:0;cursor:pointer;font-size:34px;line-height:1;color:rgba(255,255,255,.18);transition:color .15s,transform .15s}
+.opf .stars label:hover,.opf .stars label:hover~label,.opf .stars input:checked~label{color:var(--amb)}
+.opf .stars label:hover{transform:scale(1.12)}
+.opf .stars input:focus-visible+label{outline:2px solid var(--amb);outline-offset:3px;border-radius:6px}
+.opf .slab{display:block;font:500 14px var(--sans);color:var(--mu);margin-bottom:18px}
+.opf .opcons{font-size:12.5px;color:var(--mu);margin:18px 0 0;line-height:1.5}
+.opf .opcons a{color:var(--amb)}
+.operr{padding:12px 16px;border-radius:14px;background:rgba(201,138,122,.12);color:#e6b3a6;font-size:14px;margin-bottom:16px}
+.opok{text-align:center;padding:40px 10px}.opok span{display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;background:var(--amb);color:#12241d;font-size:26px;font-weight:700}.opok h3{font-size:40px;margin:18px 0 8px}.opok p{color:var(--mu)}
 </style>
 </head>
 <body>
@@ -414,7 +439,7 @@ body{background:radial-gradient(1200px 800px at 80% 0%,#1c3a2e,transparent 60%),
 
 <header><div class="bar" id="bar">
   <a class="logo" href="#inicio"><b></b>Lucea Media</a>
-  <nav class="links" id="links"><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#paquetes">Paquetes</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a></nav>
+  <nav class="links" id="links"><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#paquetes">Paquetes</a><a href="#nosotros">Nosotros</a><a href="#opiniones" id="navOp" hidden>Opiniones</a><a href="#contacto">Contacto</a></nav>
   <div class="lang" aria-label="País"><span class="on">ES</span><a href="https://www.luceamedia.pl/" hreflang="pl" title="Lucea Media Polska">PL</a></div>
   <a class="btn pri" href="https://api.leadconnectorhq.com/widget/booking/J47klrLIP7jcQ3rkrOHu" target="_blank" rel="noopener">Reservar llamada</a>
   <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
@@ -638,6 +663,35 @@ body{background:radial-gradient(1200px 800px at 80% 0%,#1c3a2e,transparent 60%),
   </div>
 </section>
 
+<section class="s" id="opiniones" style="padding-top:40px" hidden>
+  <div class="wrap">
+    <div class="sh"><div class="kick rv"><i></i>Opiniones</div><h2 class="rv">¿Has trabajado <em>con nosotros</em>?</h2><p class="rv">Cuéntanos qué tal ha ido la colaboración.</p></div>
+    <div class="opl" id="opList" hidden></div>
+    <div class="opbox rv">
+      <form id="opForm" class="opf" novalidate>
+        <div class="opok" id="opOk" hidden><span>✓</span><h3>¡Gracias por tu opinión! :)</h3><p>Antes de publicarla, la revisará nuestro equipo.</p></div>
+        <div id="opFields">
+          <div class="operr" id="opErr" hidden>No se ha podido enviar la opinión. Inténtalo de nuevo o escríbenos a luceamediaes@gmail.com</div>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+          <label>Nombre<input required name="name" maxlength="60" placeholder="Tu nombre"></label>
+          <div class="slab" id="opStarsLbl">Valoración
+            <fieldset class="stars" aria-labelledby="opStarsLbl">
+              <input type="radio" id="op5" name="rating" value="5" required><label for="op5" title="5 estrellas" aria-label="5 estrellas">★</label>
+              <input type="radio" id="op4" name="rating" value="4"><label for="op4" title="4 estrellas" aria-label="4 estrellas">★</label>
+              <input type="radio" id="op3" name="rating" value="3"><label for="op3" title="3 estrellas" aria-label="3 estrellas">★</label>
+              <input type="radio" id="op2" name="rating" value="2"><label for="op2" title="2 estrellas" aria-label="2 estrellas">★</label>
+              <input type="radio" id="op1" name="rating" value="1"><label for="op1" title="1 estrella" aria-label="1 estrella">★</label>
+            </fieldset>
+          </div>
+          <label>Comentario<textarea required name="comment" rows="4" maxlength="600" placeholder="¿Qué tal ha sido trabajar con Lucea Media?"></textarea></label>
+          <button class="btn pri" type="submit" id="opBtn">Enviar opinión <span class="ar">→</span></button>
+          <p class="opcons">Al enviar tu opinión aceptas que, tras revisarla, la publiquemos en esta web junto con tu nombre. Responsable del tratamiento: Alex Pineda González (Lucea Media). Más información en la <a href="politica-de-privacidad.html">Política de privacidad</a>.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <section id="contacto">
   <div class="orb"></div>
   <div class="wrap cbox">
@@ -717,7 +771,7 @@ $('q').oninput=roi;$('n').oninput=roi;
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){roi();o.disconnect()}},{threshold:.3}).observe($('calculadora'));
 
 /* scroll: proceso, cabecera, menú activo */
-let lastY=0;const secs=['servicios','proceso','calculadora','nosotros','contacto'].map($);
+let lastY=0;const secs=['servicios','proceso','calculadora','nosotros','opiniones','contacto'].map($);
 function onScroll(){
   const y=scrollY;
   $('bar').style.transform=(y>lastY&&y>400&&!$('links').classList.contains('open'))?'translateY(-140%)':'';lastY=y;
@@ -771,6 +825,24 @@ f.querySelectorAll('[data-fabclose]').forEach(function(a){a.onclick=function(){t
 f.querySelectorAll('[data-contact]').forEach(function(a){a.addEventListener('click',function(){window.fbq&&fbq('track','Contact')})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')t(false)});
 document.addEventListener('click',function(e){if(!f.contains(e.target))t(false)});})();
+</script>
+<script>
+/* Opiniones: la sección solo aparece si está configurada en Vercel; nada se publica sin aprobación */
+(()=>{const sec=document.getElementById('opiniones'),nav=document.getElementById('navOp');if(!sec)return;
+fetch('/api/opiniones?estado').then(r=>r.ok?r.json():{}).then(e=>{if(!e.activo)return;sec.hidden=false;if(nav)nav.hidden=false;
+ sec.querySelectorAll('.rv').forEach(el=>{if(typeof io!=='undefined')io.observe(el);else el.classList.add('in')});
+ fetch('/api/opiniones').then(r=>r.ok?r.json():[]).then(items=>{if(!Array.isArray(items)||!items.length)return;const ol=document.getElementById('opList');
+  for(const it of items){const c=document.createElement('figure');c.className='opc';const st=document.createElement('div');st.className='ops';st.textContent='★'.repeat(it.rating)+'☆'.repeat(5-it.rating);st.setAttribute('aria-label',`Valoración ${it.rating} de 5`);
+   const q=document.createElement('blockquote');q.textContent=it.comment;const n=document.createElement('figcaption');n.textContent=it.name;c.append(st,q,n);ol.append(c)}
+  ol.hidden=false}).catch(()=>{})}).catch(()=>{});
+const f=document.getElementById('opForm');if(!f)return;
+f.addEventListener('submit',async ev=>{ev.preventDefault();const err=document.getElementById('opErr'),btn=document.getElementById('opBtn');err.hidden=true;
+ if(!f.rating.value){err.textContent='Elige una valoración: pulsa en las estrellas.';err.hidden=false;return}
+ if(!f.reportValidity())return;const data=Object.fromEntries(new FormData(f));btn.disabled=true;const lb=btn.innerHTML;btn.textContent='Enviando...';
+ try{const r=await fetch('/api/opiniones',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,rating:Number(data.rating)})});
+  if(!r.ok)throw new Error('opiniones '+r.status);document.getElementById('opFields').hidden=true;document.getElementById('opOk').hidden=false}
+ catch(x){console.error(x);err.textContent='No se ha podido enviar la opinión. Inténtalo de nuevo o escríbenos a luceamediaes@gmail.com';err.hidden=false}
+ finally{btn.disabled=false;btn.innerHTML=lb}})})();
 </script>
 </body>
 </html>
