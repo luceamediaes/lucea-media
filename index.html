@@ -231,6 +231,48 @@ input[type=range]::-webkit-slider-thumb{animation:thumb 2.4s ease-in-out infinit
 @keyframes thumb{0%,100%{box-shadow:0 0 14px rgba(245,199,126,.45)}50%{box-shadow:0 0 26px rgba(245,199,126,.9)}}
 @media (prefers-reduced-motion:reduce){.cr::before,.cr::after,input[type=range]::-webkit-slider-thumb{animation:none}.cx .bars i,.cx .cr-kpis div{transform:none;opacity:1}}
 
+/* mascota de la calculadora */
+.cx{overflow:visible!important}.cr{border-radius:0 32px 32px 0}.cx-in{border-radius:32px 0 0 32px}
+@media (max-width:1000px){.cr{border-radius:0 0 32px 32px}.cx-in{border-radius:32px 32px 0 0}}
+.cm{position:absolute;left:0;top:0;z-index:60;width:170px;transition:transform 1.1s cubic-bezier(.45,.05,.25,1);will-change:transform;pointer-events:none}
+.cm-hit{pointer-events:auto;cursor:pointer;display:block;background:none;border:0;padding:0;width:100%}
+.cm-svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));transition:transform .5s}
+.cm.flip .cm-svg{transform:scaleX(-1)}
+.cm-body,.cm-arm,.cm-legs{transform-box:view-box}
+.cm-body{transform-origin:100px 200px;animation:cmbob 2.2s ease-in-out infinite}
+@keyframes cmbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-6px) rotate(1.5deg)}}
+.cm-arm.l{transform-origin:50px 120px;animation:cmarm 2.2s ease-in-out infinite}
+@keyframes cmarm{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+.cm-arm.r{transform-origin:150px 122px;animation:cmwave 1.6s ease-in-out infinite}
+@keyframes cmwave{0%,100%{transform:rotate(0)}25%{transform:rotate(-22deg)}75%{transform:rotate(12deg)}}
+.cm.talk .cm-arm.r{animation:cmpoint 1.2s ease-in-out infinite}
+@keyframes cmpoint{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(4deg) translateX(3px)}}
+.cm-leg{transform-box:view-box}
+.cm-leg.l{transform-origin:82px 196px}.cm-leg.r{transform-origin:118px 196px}
+.cm.walk .cm-leg.l{animation:cmstep .36s ease-in-out infinite alternate}
+.cm.walk .cm-leg.r{animation:cmstep .36s ease-in-out infinite alternate-reverse}
+@keyframes cmstep{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.cm.walk .cm-body{animation:cmbob .36s ease-in-out infinite}
+.cm-eyes{transform-box:fill-box;transform-origin:center;animation:cmblink 4.5s infinite}
+@keyframes cmblink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.cm-open{opacity:0}
+.cm.talk .cm-open{animation:cmtalk .22s ease-in-out infinite alternate}
+.cm.talk .cm-smile{opacity:0}
+@keyframes cmtalk{from{opacity:1;transform:scaleY(.35)}to{opacity:1;transform:scaleY(1)}}
+.cm-open{transform-box:fill-box;transform-origin:center}
+.cm-sym text{font:800 26px Inter,sans-serif;fill:var(--amb);opacity:.85;animation:cmsym 3s ease-in-out infinite}
+.cm-sym text:nth-child(2){animation-delay:-.8s}.cm-sym text:nth-child(3){animation-delay:-1.6s}.cm-sym text:nth-child(4){animation-delay:-2.2s}
+@keyframes cmsym{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-8px);opacity:.95}}
+.cm-bub{position:absolute;bottom:calc(100% + 8px);left:50%;width:300px;margin-left:-150px;padding:14px 16px;border-radius:18px;background:#fbf8f2;color:#16261f;font:500 14.5px/1.45 var(--sans);box-shadow:0 18px 40px -12px rgba(0,0,0,.55);opacity:0;transform:translateY(8px) scale(.96);transition:.3s;pointer-events:auto}
+.cm-bub:after{content:'';position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;background:#fbf8f2;transform:rotate(45deg)}
+.cm-bub.show{opacity:1;transform:none}
+.cm-bub b{color:#1b4a3c}
+.cm-bub .cm-x{position:absolute;top:6px;right:8px;border:0;background:none;font:600 16px var(--sans);color:#7a7f78;cursor:pointer;line-height:1}
+.cm.below .cm-bub{bottom:auto;top:calc(100% + 8px)}.cm.below .cm-bub:after{bottom:auto;top:-7px}
+.cm-prog{height:3px;border-radius:3px;background:#e6dcc8;margin-top:10px;overflow:hidden}.cm-prog i{display:block;height:100%;width:0;background:#b08a45;transition:width .4s}
+@media (max-width:1000px){.cm{width:100px}.cm-bub{width:250px;left:0;margin-left:0;font-size:13.5px}.cm-bub:after{left:44px}.cm.fixed{position:fixed;left:10px;top:auto;bottom:14px;transform:none!important;transition:none}.cm.fixed .cm-bub{bottom:calc(100% + 6px);top:auto}.cm.fixed .cm-bub:after{bottom:-7px;top:auto}}
+@media (prefers-reduced-motion:reduce){.cm,.cm *{animation:none!important;transition:none!important}}
+
 /* proceso con columna fija */
 .proc{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
 .proc .stk{position:sticky;top:140px}
@@ -833,23 +875,79 @@ const cxEl=document.querySelector('.cx');new IntersectionObserver((e,o)=>{if(e[0
 const bump=el=>{el.classList.remove('bump','pop');void el.offsetWidth;el.classList.add(el.id==='tot'?'bump':'pop')};
 ['q','n'].forEach(k=>$(k).addEventListener('input',()=>{bump($(k==='q'?'qv':'nv'));bump($('tot'))}));
 document.querySelectorAll('.qchips button').forEach(b=>b.addEventListener('click',()=>{bump($(b.parentNode.dataset.for==='q'?'qv':'nv'));bump($('tot'))}));
-/* explicación con voz (síntesis del navegador) */
-(()=>{const btn=$('cxv');if(!btn||!('speechSynthesis' in window))return;btn.hidden=false;const S=window.speechSynthesis;let playing=false;
- const LANG='es-ES';const money=v=>v.toLocaleString('es-ES')+' euros';
- const pick=()=>{const vs=S.getVoices();return vs.find(v=>v.lang===LANG&&/female|mujer|kobieta|Google|Microsoft/i.test(v.name))||vs.find(v=>v.lang===LANG)||vs.find(v=>v.lang&&v.lang.startsWith(LANG.slice(0,2)))};
+/* mascota que explica la calculadora con voz */
+(()=>{const box=document.querySelector('.cx');if(!box)return;
+ const cm=document.createElement('div');cm.className='cm';cm.innerHTML=`<div class="cm-bub" role="status" aria-live="polite"><button class="cm-x" type="button" aria-label="Cerrar">×</button><div class="cm-t"></div><div class="cm-prog"><i></i></div></div><button class="cm-hit" type="button" aria-label="Escuchar la explicación"><svg class="cm-svg" viewBox="0 0 200 250" aria-hidden="true">
+ <g class="cm-sym"><text x="10" y="40">+</text><text x="168" y="30">×</text><text x="182" y="120">=</text><text x="4" y="150">%</text></g>
+ <g class="cm-legs"><g class="cm-leg l"><path d="M82 196 L76 226" stroke="#efe4cf" stroke-width="7" stroke-linecap="round"/><path d="M60 232c0-7 6-11 16-11s14 4 14 10c0 3-2 5-5 5H64c-2 0-4-2-4-4z" fill="#d9ad66" stroke="#16261f" stroke-width="2.5"/><path d="M62 233h27" stroke="#fbf8f2" stroke-width="3"/></g>
+ <g class="cm-leg r"><path d="M118 196 L124 226" stroke="#efe4cf" stroke-width="7" stroke-linecap="round"/><path d="M110 231c0-6 4-10 14-10s16 4 16 11c0 2-2 4-4 4h-21c-3 0-5-2-5-5z" fill="#d9ad66" stroke="#16261f" stroke-width="2.5"/><path d="M111 233h27" stroke="#fbf8f2" stroke-width="3"/></g></g>
+ <g class="cm-arm l"><path d="M50 120 Q30 112 24 92" fill="none" stroke="#efe4cf" stroke-width="7" stroke-linecap="round"/><g transform="translate(24 86) rotate(-20)"><rect x="-5" y="-46" width="10" height="44" rx="3" fill="#e8c98c" stroke="#16261f" stroke-width="3"/><path d="M-5 -46 L0 -58 L5 -46z" fill="#f4e3c3" stroke="#16261f" stroke-width="3" stroke-linejoin="round"/><rect x="-5" y="-6" width="10" height="7" fill="#c9705f" stroke="#16261f" stroke-width="3"/></g><circle cx="24" cy="90" r="11" fill="#fbf8f2" stroke="#16261f" stroke-width="3.5"/></g>
+ <g class="cm-arm r"><path d="M150 122 Q172 116 182 100" fill="none" stroke="#efe4cf" stroke-width="7" stroke-linecap="round"/><g transform="translate(184 96)"><circle r="11" fill="#fbf8f2" stroke="#16261f" stroke-width="3.5"/><path d="M4 -6 L16 -16" stroke="#16261f" stroke-width="7" stroke-linecap="round"/><path d="M4 -6 L16 -16" stroke="#fbf8f2" stroke-width="3.5" stroke-linecap="round"/></g></g>
+ <g class="cm-body">
+  <rect x="46" y="42" width="108" height="160" rx="20" fill="#b98e48" />
+  <rect x="42" y="36" width="108" height="160" rx="20" fill="#d9ad66" stroke="#16261f" stroke-width="5"/>
+  <rect x="56" y="50" width="80" height="58" rx="10" fill="#1b4a3c" stroke="#16261f" stroke-width="4"/>
+  <g class="cm-eyes"><ellipse cx="80" cy="72" rx="7" ry="8.5" fill="#fbf8f2"/><ellipse cx="112" cy="72" rx="7" ry="8.5" fill="#fbf8f2"/><circle class="cm-pup" cx="81.5" cy="73.5" r="4" fill="#16261f"/><circle class="cm-pup" cx="113.5" cy="73.5" r="4" fill="#16261f"/><circle cx="83" cy="71" r="1.4" fill="#fff"/><circle cx="115" cy="71" r="1.4" fill="#fff"/></g>
+  <path d="M73 60q7-5 14 0M105 60q7-5 14 0" fill="none" stroke="#fbf8f2" stroke-width="2.5" stroke-linecap="round" class="cm-brows"/>
+  <circle cx="69" cy="88" r="5" fill="#e0897a" opacity=".55"/><circle cx="123" cy="88" r="5" fill="#e0897a" opacity=".55"/>
+  <g class="cm-mouth"><path class="cm-smile" d="M86 89q10 9 20 0" fill="none" stroke="#fbf8f2" stroke-width="3.5" stroke-linecap="round"/><ellipse class="cm-open" cx="96" cy="92" rx="8" ry="6" fill="#0f2a21" stroke="#fbf8f2" stroke-width="2.5"/></g>
+  <g stroke="#16261f" stroke-width="3">
+   <rect x="56" y="120" width="22" height="18" rx="5" fill="#1b4a3c"/><rect x="85" y="120" width="22" height="18" rx="5" fill="#fbf8f2"/><rect x="114" y="120" width="22" height="18" rx="5" fill="#fbf8f2"/>
+   <rect x="56" y="144" width="22" height="18" rx="5" fill="#fbf8f2"/><rect x="85" y="144" width="22" height="18" rx="5" fill="#fbf8f2"/><rect x="114" y="144" width="22" height="42" rx="5" fill="#1b4a3c"/>
+   <rect x="56" y="168" width="22" height="18" rx="5" fill="#fbf8f2"/><rect x="85" y="168" width="22" height="18" rx="5" fill="#fbf8f2"/></g>
+  <g font-family="Inter,sans-serif" font-weight="800" font-size="13" text-anchor="middle" fill="#16261f"><text x="67" y="134" fill="#fbf8f2">+</text><text x="96" y="134">7</text><text x="125" y="134">8</text><text x="67" y="158">4</text><text x="96" y="158">5</text><text x="125" y="170" fill="#fbf8f2">=</text><text x="67" y="182">1</text><text x="96" y="182">2</text></g>
+ </g>
+</svg></button>`;
+ box.append(cm);const bub=cm.querySelector('.cm-bub'),txt=cm.querySelector('.cm-t'),prog=cm.querySelector('.cm-prog i'),btn=$('cxv');
+ const S=('speechSynthesis' in window)?window.speechSynthesis:null;const LANG='es-ES';const money=v=>v.toLocaleString('es-ES')+' euros';
+ const PREF=['Elvira','Ximena','Alvaro','Google español','Mónica','Monica','Marisol','Lucia','Laura','Helena','Paulina'];
+ const pick=()=>{if(!S)return null;const vs=S.getVoices();for(const p of PREF){const v=vs.find(v=>v.name.toLowerCase().includes(p.toLowerCase())&&v.lang.replace('_','-').startsWith(LANG.slice(0,2)));if(v)return v}
+  return vs.find(v=>v.lang.replace('_','-')===LANG&&!v.localService)||vs.find(v=>v.lang.replace('_','-')===LANG)||vs.find(v=>v.lang.startsWith(LANG.slice(0,2)))};
+ if(S){S.getVoices();S.onvoiceschanged=()=>S.getVoices()}
+ let x=0,y=0,run=0,playing=false,timer;
+ const mob=()=>innerWidth<=1000;
+ const place=(id,first)=>{const b=box.getBoundingClientRect(),w=cm.offsetWidth,h=cm.offsetHeight;let nx,ny,flip=false;
+  const el=id&&$(id);const r=el?el.getBoundingClientRect():null;
+  if(mob()){cm.classList.toggle('fixed',playing);if(el&&playing)el.scrollIntoView({behavior:'smooth',block:'center'});nx=10;ny=b.height-h-12;flip=false;cm.classList.remove('below')}
+  else{const divider=box.querySelector('.cr').getBoundingClientRect().left-b.left;nx=divider-w/2;
+   ny=r?(r.top-b.top)+r.height/2-h/2:b.height-h-20;flip=r?(r.left+r.width/2<b.left+divider):false}
+  if(!mob())ny=Math.max(70,Math.min(b.height-h-6,ny));
+  const moved=Math.abs(nx-x)+Math.abs(ny-y)>8;x=nx;y=ny;cm.classList.toggle('flip',flip);
+  if(!mob())cm.classList.toggle('below',ny<170);
+  if(first){cm.style.transition='none';cm.style.transform=`translate(${x}px,${y}px)`;void cm.offsetWidth;cm.style.transition=''}
+  else{cm.style.transform=`translate(${x}px,${y}px)`;if(moved){cm.classList.add('walk');clearTimeout(cm._w);cm._w=setTimeout(()=>cm.classList.remove('walk'),1100)}}};
+ const say=(h)=>{txt.innerHTML=h;bub.classList.add('show')};
  const clear=()=>document.querySelectorAll('.spk').forEach(e=>e.classList.remove('spk'));
- const stop=()=>{playing=false;S.cancel();clear();btn.classList.remove('on');btn.querySelector('.ic').textContent='▶';btn.querySelector('.tx').textContent='Escuchar la explicación'};
- btn.onclick=()=>{if(playing)return stop();const q=+$('q').value,n=+$('n').value;
-  const parts=[['cq1',`Te lo explicamos en medio minuto. Primero, lo que cobras al mes a cada sociedad: en este ejemplo, ${money(q)}.`],
-  ['cq2',`Segundo, cuántas sociedades nuevas consigues al mes: ${n}. En un año, eso son ${n*12} clientes nuevos.`],
-  ['crc',`Cada mes que pasa tienes más clientes, así que tu facturación mensual va creciendo, como ves en las barras. En el mes doce ya facturas ${money(q*n*12)} al mes.`],
-  ['crm',`Y a partir de ahí, con todas esas sociedades, facturas ${money(q*12*n*12)} cada año. Cada sociedad te deja ${money(q*12)} al año.`],
-  ['crk',`Mueve las barras con las cifras de tu asesoría y, si quieres conseguir esos clientes, reserva una llamada con nosotros.`]];
-  playing=true;btn.classList.add('on');btn.querySelector('.ic').textContent='■';btn.querySelector('.tx').textContent='Parar';S.cancel();
-  $('calculadora').scrollIntoView({behavior:'smooth',block:'center'});const v=pick();
-  parts.forEach(([id,t],k)=>{const u=new SpeechSynthesisUtterance(t);u.lang=LANG;if(v)u.voice=v;u.rate=1;u.pitch=1;
-   u.onstart=()=>{clear();const el=$(id);if(el)el.classList.add('spk')};if(k===parts.length-1)u.onend=stop;S.speak(u)});};
- S.onvoiceschanged=()=>{};window.addEventListener('pagehide',stop)})();
+ const setBtn=on=>{if(!btn)return;btn.classList.toggle('on',on);btn.querySelector('.ic').textContent=on?'■':'▶';btn.querySelector('.tx').textContent=on?'Parar':'Escuchar la explicación'};
+ const stop=(silent)=>{run++;playing=false;cm.classList.remove('fixed');clearTimeout(timer);if(S)S.cancel();clear();cm.classList.remove('talk');setBtn(false);prog.style.width='0';
+  if(!silent)say('Cuando quieras, me vuelves a tocar y te lo cuento otra vez 🙂');place(null)};
+ const steps=()=>{const q=+$('q').value,n=+$('n').value;return [
+ [null,`¡Hola! Soy <b>Cuentas</b>. En un minuto te explico cuánto puede valer para tu asesoría un cliente sociedad. Vamos paso a paso.`],
+ ['cq1',`Primero, aquí arriba: lo que cobras <b>de media al mes</b> a cada sociedad. Ahora pone <b>${money(q)}</b>. Mueve la barra o toca uno de los botones para poner tu cifra.`],
+ ['cq2',`Justo debajo: cuántas <b>sociedades nuevas</b> podrías atender cada mes. Con <b>${n}</b> al mes, al final del año habrás sumado <b>${n*12} clientes nuevos</b>.`],
+ ['crc',`Ahora mira las barras. Cada barra es un mes. Como cada mes entran clientes nuevos y los anteriores siguen pagando, tu facturación mensual sube escalón a escalón.`],
+ ['crc',`En el mes doce ya estás facturando <b>${money(q*n*12)} al mes</b>. Ojo: el primer año cobras algo menos, porque los clientes van entrando poco a poco.`],
+ ['crm',`Y este es el número importante: con esas ${n*12} sociedades, facturas <b>${money(q*12*n*12)} cada año</b>. Y no es un pago único: se repite año tras año mientras sigan contigo.`],
+ ['crk',`Aquí abajo tienes el resumen: las sociedades nuevas, lo que facturas al mes al terminar el año, y lo que te deja cada sociedad: <b>${money(q*12)} al año</b>.`],
+ [null,`Es un cálculo orientativo, con tus propias cifras. Si quieres que esos clientes lleguen de verdad, <b>reserva una llamada</b> con nosotros. ¡Hablamos!`]]};
+ const play=()=>{if(playing)return stop();const my=++run;playing=true;setBtn(true);if(S)S.cancel();
+  box.scrollIntoView({behavior:'smooth',block:'center'});const list=steps(),v=pick();let i=0;
+  const next=()=>{if(my!==run)return;if(i>=list.length){playing=false;cm.classList.remove('fixed');cm.classList.remove('talk');clear();setBtn(false);say('¡Listo! Cambia las cifras y vuelve a tocarme: te lo explico con tus números. 😉');place(null);return}
+   const [id,html]=list[i];const plain=html.replace(/<[^>]+>/g,'');prog.style.width=((i+1)/list.length*100)+'%';
+   clear();const el=id&&$(id);if(el)el.classList.add('spk');place(id);
+   setTimeout(()=>{if(my!==run)return;say(html);cm.classList.add('talk');i++;
+    const done=()=>{if(my!==run)return;cm.classList.remove('talk');timer=setTimeout(next,450)};
+    if(S&&v!==undefined){const u=new SpeechSynthesisUtterance(plain);u.lang=LANG;if(v)u.voice=v;u.rate=0.98;u.pitch=1.05;
+     let ended=false;u.onend=u.onerror=()=>{if(!ended){ended=true;done()}};S.speak(u);
+     timer=setTimeout(()=>{if(!ended&&my===run&&!S.speaking){ended=true;done()}},plain.split(' ').length*520+2500)}
+    else timer=setTimeout(done,plain.split(' ').length*380+900)},id?650:150)};
+  next()};
+ cm.querySelector('.cm-hit').onclick=play;cm.querySelector('.cm-x').onclick=e=>{e.stopPropagation();if(playing)stop(true);bub.classList.remove('show')};
+ if(btn){btn.hidden=false;btn.onclick=play}
+ const start=()=>{place(null,true);setTimeout(()=>{say('¡Hola! Soy <b>Cuentas</b>, la calculadora de Lucea 👋<br>¿Te explico qué significa cada número? <b>Tócame</b>.')},900)};
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){start();o.disconnect()}},{threshold:.35}).observe(box);
+ addEventListener('resize',()=>{if(!playing)place(null,true)});addEventListener('pagehide',()=>{if(S)S.cancel()});
+})();
 document.querySelectorAll('.qchips button').forEach(b=>b.onclick=()=>{$(b.parentNode.dataset.for).value=b.dataset.v;roi()});
 roi();shown=0;$('tot').textContent=fmt(0);
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){roi();o.disconnect()}},{threshold:.3}).observe($('calculadora'));
