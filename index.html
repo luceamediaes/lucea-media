@@ -231,6 +231,11 @@ input[type=range]::-webkit-slider-thumb{animation:thumb 2.4s ease-in-out infinit
 @keyframes thumb{0%,100%{box-shadow:0 0 14px rgba(245,199,126,.45)}50%{box-shadow:0 0 26px rgba(245,199,126,.9)}}
 @media (prefers-reduced-motion:reduce){.cr::before,.cr::after,input[type=range]::-webkit-slider-thumb{animation:none}.cx .bars i,.cx .cr-kpis div{transform:none;opacity:1}}
 
+.cq.sm{padding:18px 22px 20px}.cq.sm .cq-h{margin-bottom:14px}.cq.sm .cq-h output{font-size:32px}.cx-in{gap:14px}
+.cr-ct{display:block;font:500 12px var(--sans);color:var(--mu);text-transform:uppercase;letter-spacing:.12em;margin-bottom:10px}
+.cr-main span#roi{display:inline-block;margin-top:4px;padding:6px 12px;border-radius:999px;background:rgba(245,199,126,.12);color:var(--amb2);font:600 13.5px var(--sans)}
+.cx-cta{align-self:flex-start;margin-top:18px}
+@media(max-width:600px){.cq.sm{padding:16px 16px 18px}.cq.sm .cq-h output{font-size:24px}.cq.sm .cq-h small{display:none}}
 /* mascota de la calculadora */
 .cx{overflow:visible!important}.cr{border-radius:0 32px 32px 0}.cx-in{border-radius:32px 0 0 32px}
 @media (max-width:1000px){.cr{border-radius:0 0 32px 32px}.cx-in{border-radius:32px 32px 0 0}}
@@ -677,31 +682,42 @@ body{background:radial-gradient(1200px 800px at 80% 0%,#1c3a2e,transparent 60%),
 
 <section class="s" id="calculadora" style="padding-top:60px">
   <div class="wrap">
-    <div class="sh"><div class="kick rv"><i></i>Calculadora</div><h2 class="rv">¿Cuánto vale un <em>cliente sociedad</em>?</h2><p class="rv">Dos preguntas sobre tu asesoría y te enseñamos cuánto podrías facturar.</p></div>
+    <div class="sh"><div class="kick rv"><i></i>Calculadora</div><h2 class="rv">¿Cuánto vale un <em>cliente sociedad</em>?</h2><p class="rv">Pon las cifras de tu asesoría y mira cuánto pueden valer los clientes que llegan con un solo mes de campaña.</p></div>
     <div class="cx rv">
       <div class="cx-in">
-        <div class="cq" id="cq1">
-          <div class="cq-h"><span class="cq-n">1</span><div><b>¿Cuánto cobras al mes a una sociedad?</b><small>Tu cuota media mensual</small></div><output id="qv">150 €</output></div>
-          <input type="range" id="q" min="60" max="500" step="10" value="150" aria-label="Cuota media mensual por sociedad">
-          <div class="qchips" data-for="q"><button type="button" data-v="100">100 €</button><button type="button" data-v="150">150 €</button><button type="button" data-v="250">250 €</button><button type="button" data-v="400">400 €</button></div>
+        <div class="cq sm" id="r1">
+          <div class="cq-h"><span class="cq-n">1</span><div><b>Presupuesto de anuncios al mes</b><small>Lo que inviertes en Meta y Google</small></div><output id="r1v">600 €</output></div>
+          <input type="range" id="r1i" min="200" max="5000" step="50" value="600" aria-label="Presupuesto de anuncios al mes">
         </div>
-        <div class="cq" id="cq2">
-          <div class="cq-h"><span class="cq-n">2</span><div><b>¿Cuántas sociedades nuevas al mes?</b><small>Las que podrías atender</small></div><output id="nv">3</output></div>
-          <input type="range" id="n" min="1" max="15" step="1" value="3" aria-label="Nuevas sociedades al mes">
-          <div class="qchips" data-for="n"><button type="button" data-v="1">1</button><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button></div>
+        <div class="cq sm" id="r2">
+          <div class="cq-h"><span class="cq-n">2</span><div><b>Coste aproximado por contacto</b><small>Estimación: cada empresa que deja sus datos</small></div><output id="r2v">20 €</output></div>
+          <input type="range" id="r2i" min="5" max="80" step="1" value="20" aria-label="Coste aproximado por contacto">
+        </div>
+        <div class="cq sm" id="r3">
+          <div class="cq-h"><span class="cq-n">3</span><div><b>Contactos que se hacen clientes</b><small>Tu tasa de cierre</small></div><output id="r3v">10 %</output></div>
+          <input type="range" id="r3i" min="2" max="40" step="1" value="10" aria-label="Contactos que se hacen clientes">
+        </div>
+        <div class="cq sm" id="r4">
+          <div class="cq-h"><span class="cq-n">4</span><div><b>Cuota media mensual por sociedad</b><small>Lo que cobras al mes</small></div><output id="r4v">150 €</output></div>
+          <input type="range" id="r4i" min="60" max="500" step="10" value="150" aria-label="Cuota media mensual por sociedad">
+        </div>
+        <div class="cq sm" id="r5">
+          <div class="cq-h"><span class="cq-n">5</span><div><b>Cuánto tiempo se queda un cliente</b><small>Meses de media</small></div><output id="r5v">36 meses</output></div>
+          <input type="range" id="r5i" min="6" max="120" step="6" value="36" aria-label="Cuánto tiempo se queda un cliente">
         </div>
       </div>
       <div class="cr">
         <button type="button" class="cx-voice" id="cxv" hidden><span class="ic">▶</span><span class="tx">Escuchar la explicación</span><span class="wv"><i></i><i></i><i></i><i></i></span></button>
-        <p class="cr-s" id="crs">Con 3 sociedades nuevas al mes a 150 €, en un año:</p>
-        <div class="cr-main" id="crm"><small>Facturarás cada año</small><div class="big" id="tot">0 €</div><span>con las sociedades captadas en 12 meses</span></div>
-        <div class="cr-chart" id="crc" aria-hidden="true"><div class="bars" id="bars"></div><div class="axis"><span>Mes 1</span><span>Mes 6</span><span>Mes 12</span></div></div>
+        <p class="cr-s" id="crs"></p>
+        <div class="cr-main" id="crm"><small>Valor de los clientes de 1 mes de campaña</small><div class="big" id="tot">0</div><span id="roi"></span></div>
+        <div class="cr-chart" id="crc" aria-hidden="true"><small class="cr-ct">Tu facturación mensual si mantienes la campaña</small><div class="bars" id="bars"></div><div class="axis"><span>Mes 1</span><span>Mes 6</span><span>Mes 12</span></div></div>
         <div class="cr-kpis" id="crk">
-          <div><b id="ck1">36</b><span>sociedades nuevas</span></div>
-          <div><b id="ck2">0 €</b><span>al mes, en el mes 12</span></div>
-          <div><b id="per">0 €</b><span>al año por sociedad</span></div>
+          <div><b id="ck1">0</b><span>contactos al mes</span></div>
+          <div><b id="ck2">0</b><span>clientes nuevos al mes</span></div>
+          <div><b id="ck3">0</b><span>vale cada cliente en total</span></div>
         </div>
-        <div class="note">Cálculo orientativo con tus propias cifras. No es una promesa de resultados.</div>
+        <div class="note">Cálculo orientativo, no una promesa de resultados. El coste por contacto depende de tu zona, tu oferta y la época del año; lo afinamos contigo en la llamada.</div>
+        <a class="btn pri cx-cta" href="#contacto">Calculemos tu caso <span class="ar">→</span></a>
       </div>
     </div>
   </div>
@@ -862,19 +878,24 @@ setTimeout(()=>{count($('k1'),48,1800);count($('k2'),17,1800);count($('k3'),6,18
 /* calculadora */
 let shown=0,target=0,raf;
 function anim(){shown+=(target-shown)*.12;if(Math.abs(target-shown)<1)shown=target;$('tot').textContent=fmt(shown);if(shown!==target)raf=requestAnimationFrame(anim)}
-const bars=$('bars');for(let i=1;i<=12;i++){const b=document.createElement('i');b.style.setProperty('--i',i);b.title='Mes '+i;bars.append(b)}
-function roi(){const q=+$('q').value,n=+$('n').value;[$('q'),$('n')].forEach(r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%'));
-  $('qv').textContent=fmt(q);$('nv').textContent=n;$('per').textContent=fmt(q*12);$('ck1').textContent=n*12;$('ck2').textContent=fmt(q*n*12);
-  $('crs').innerHTML=`Con <b>${n} ${n===1?'sociedad nueva':'sociedades nuevas'} al mes</b> a <b>${fmt(q)}</b> al mes cada una, en un año:`;
-  [...bars.children].forEach((b,i)=>{b.style.setProperty('--h',(i+1)/12*100);b.title=`Mes ${i+1}: ${fmt(q*n*(i+1))} al mes`});
-  document.querySelectorAll('.qchips').forEach(c=>{const v=$(c.dataset.for).value;c.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))});
-  target=q*12*n*12;cancelAnimationFrame(raf);anim()}
-$('q').oninput=roi;$('n').oninput=roi;
+const bars=$('bars');for(let i=1;i<=12;i++){const b=document.createElement('i');b.style.setProperty('--i',i);bars.append(b)}
+const num=(v,d=1)=>v.toLocaleString('es-ES',{maximumFractionDigits:d});
+const C=()=>{const b=+$('r1i').value,cpl=+$('r2i').value,cr=+$('r3i').value,q=+$('r4i').value,m=+$('r5i').value;const leads=b/cpl,n=leads*cr/100,val=n*q*m;return {b,cpl,cr,q,m,leads,n,val,ratio:val/b}};
+const RNG=['r1i','r2i','r3i','r4i','r5i'];
+function roi(){const c=C();RNG.forEach(k=>{const r=$(k);r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')});
+  $('r1v').textContent=fmt(c.b);$('r2v').textContent=fmt(c.cpl);$('r3v').textContent=c.cr+' %';$('r4v').textContent=fmt(c.q);$('r5v').textContent=c.m+' meses';
+  $('ck1').textContent='≈ '+num(Math.round(c.leads),0);$('ck2').textContent='≈ '+num(c.n);$('ck3').textContent=fmt(c.q*c.m);
+  $('crs').innerHTML=`Con <b>${fmt(c.b)}</b> al mes en anuncios llegan unos <b>${num(Math.round(c.leads),0)} contactos</b>. Si cierras el ${c.cr} %, son <b>≈ ${num(c.n)} clientes nuevos al mes</b>.`;
+  $('roi').textContent=`≈ ${num(c.ratio)} € por cada 1 € en anuncios`;
+  const mx=c.n*c.q*Math.min(12,c.m)||1;[...bars.children].forEach((b,i)=>{const v=c.n*c.q*Math.min(i+1,c.m);b.style.setProperty('--h',v/mx*100);b.title=`Mes ${i+1}: ${fmt(v)} al mes`});
+  target=c.val;cancelAnimationFrame(raf);anim()}
+RNG.forEach(k=>$(k).addEventListener('input',roi));
 document.querySelectorAll('#crk>div').forEach((d,i)=>d.style.setProperty('--i',i));
 const cxEl=document.querySelector('.cx');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){cxEl.classList.add('in');o.disconnect()}},{threshold:.25}).observe(cxEl);
 const bump=el=>{el.classList.remove('bump','pop');void el.offsetWidth;el.classList.add(el.id==='tot'?'bump':'pop')};
-['q','n'].forEach(k=>$(k).addEventListener('input',()=>{bump($(k==='q'?'qv':'nv'));bump($('tot'))}));
-document.querySelectorAll('.qchips button').forEach(b=>b.addEventListener('click',()=>{bump($(b.parentNode.dataset.for==='q'?'qv':'nv'));bump($('tot'))}));
+RNG.forEach(k=>$(k).addEventListener('input',()=>{bump($(k.replace('i','v')));bump($('tot'))}));
+roi();shown=0;$('tot').textContent=fmt(0);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){roi();o.disconnect()}},{threshold:.3}).observe($('calculadora'));
 /* mascota que explica la calculadora con voz */
 (()=>{const box=document.querySelector('.cx');if(!box)return;
  const cm=document.createElement('div');cm.className='cm';cm.innerHTML=`<div class="cm-bub" role="status" aria-live="polite"><button class="cm-x" type="button" aria-label="Cerrar">×</button><div class="cm-t"></div><div class="cm-prog"><i></i></div></div><button class="cm-hit" type="button" aria-label="Escuchar la explicación"><svg class="cm-svg" viewBox="0 0 200 250" aria-hidden="true">
@@ -921,15 +942,16 @@ document.querySelectorAll('.qchips button').forEach(b=>b.addEventListener('click
  const setBtn=on=>{if(!btn)return;btn.classList.toggle('on',on);btn.querySelector('.ic').textContent=on?'■':'▶';btn.querySelector('.tx').textContent=on?'Parar':'Escuchar la explicación'};
  const stop=(silent)=>{run++;playing=false;cm.classList.remove('fixed');clearTimeout(timer);if(S)S.cancel();clear();cm.classList.remove('talk');setBtn(false);prog.style.width='0';
   if(!silent)say('Cuando quieras, me vuelves a tocar y te lo cuento otra vez 🙂');place(null)};
- const steps=()=>{const q=+$('q').value,n=+$('n').value;return [
- [null,`¡Hola! Soy <b>Cuentas</b>. En un minuto te explico cuánto puede valer para tu asesoría un cliente sociedad. Vamos paso a paso.`],
- ['cq1',`Primero, aquí arriba: lo que cobras <b>de media al mes</b> a cada sociedad. Ahora pone <b>${money(q)}</b>. Mueve la barra o toca uno de los botones para poner tu cifra.`],
- ['cq2',`Justo debajo: cuántas <b>sociedades nuevas</b> podrías atender cada mes. Con <b>${n}</b> al mes, al final del año habrás sumado <b>${n*12} clientes nuevos</b>.`],
- ['crc',`Ahora mira las barras. Cada barra es un mes. Como cada mes entran clientes nuevos y los anteriores siguen pagando, tu facturación mensual sube escalón a escalón.`],
- ['crc',`En el mes doce ya estás facturando <b>${money(q*n*12)} al mes</b>. Ojo: el primer año cobras algo menos, porque los clientes van entrando poco a poco.`],
- ['crm',`Y este es el número importante: con esas ${n*12} sociedades, facturas <b>${money(q*12*n*12)} cada año</b>. Y no es un pago único: se repite año tras año mientras sigan contigo.`],
- ['crk',`Aquí abajo tienes el resumen: las sociedades nuevas, lo que facturas al mes al terminar el año, y lo que te deja cada sociedad: <b>${money(q*12)} al año</b>.`],
- [null,`Es un cálculo orientativo, con tus propias cifras. Si quieres que esos clientes lleguen de verdad, <b>reserva una llamada</b> con nosotros. ¡Hablamos!`]]};
+ const steps=()=>{const c=C();const f=v=>num(v);return [
+ [null,`¡Hola! Soy <b>Cuentas</b>. Te explico paso a paso cuánto pueden valer para tu asesoría los clientes que llegan con un solo mes de anuncios.`],
+ ['r1',`Empezamos por arriba: lo que inviertes en anuncios cada mes. Ahora pone <b>${f(c.b)} euros</b>. Esto se lo pagas a Meta o a Google, no a nosotros.`],
+ ['r2',`Cada contacto, es decir, cada empresa que te deja su teléfono o su email, cuesta de media unos <b>${f(c.cpl)} euros</b>. Es una estimación: depende de tu zona y de la época del año. Con tu presupuesto, salen unos <b>${num(Math.round(c.leads),0)} contactos al mes</b>.`],
+ ['r3',`No todos los contactos firman. Si de cada cien cierras <b>${c.cr}</b>, tendrás unos <b>${f(c.n)} clientes nuevos cada mes</b>.`],
+ ['r4',`Cada sociedad te paga de media <b>${f(c.q)} euros al mes</b> por llevarle la contabilidad.`],
+ ['r5',`Y se queda contigo unos <b>${c.m} meses</b>. Así que cada cliente vale, en total, <b>${f(c.q*c.m)} euros</b>.`],
+ ['crm',`Ahora junta todo: los clientes que llegan con <b>un solo mes</b> de campaña valen unos <b>${f(c.val)} euros</b>. Es decir, por cada euro en anuncios vuelven unos <b>${f(c.ratio)} euros</b>.`],
+ ['crc',`Y si mantienes la campaña, cada mes se suman clientes nuevos a los anteriores, así que tu facturación mensual va subiendo, como ves en estas barras.`],
+ [null,`Es un cálculo orientativo con tus cifras. Si quieres que lo calculemos de verdad para tu zona, <b>reserva una llamada</b> con nosotros. ¡Hablamos!`]]};
  const play=()=>{if(playing)return stop();const my=++run;playing=true;setBtn(true);if(S)S.cancel();
   box.scrollIntoView({behavior:'smooth',block:'center'});const list=steps(),v=pick();let i=0;
   const next=()=>{if(my!==run)return;if(i>=list.length){playing=false;cm.classList.remove('fixed');cm.classList.remove('talk');clear();setBtn(false);say('¡Listo! Cambia las cifras y vuelve a tocarme: te lo explico con tus números. 😉');place(null);return}
@@ -948,9 +970,6 @@ document.querySelectorAll('.qchips button').forEach(b=>b.addEventListener('click
  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){start();o.disconnect()}},{threshold:.35}).observe(box);
  addEventListener('resize',()=>{if(!playing)place(null,true)});addEventListener('pagehide',()=>{if(S)S.cancel()});
 })();
-document.querySelectorAll('.qchips button').forEach(b=>b.onclick=()=>{$(b.parentNode.dataset.for).value=b.dataset.v;roi()});
-roi();shown=0;$('tot').textContent=fmt(0);
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){roi();o.disconnect()}},{threshold:.3}).observe($('calculadora'));
 
 /* scroll: proceso, cabecera, menú activo */
 let lastY=0;const secs=['servicios','proceso','calculadora','nosotros','opiniones','contacto'].map($);
