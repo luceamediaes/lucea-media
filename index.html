@@ -202,6 +202,35 @@ input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid #fff;out
 .cr-kpis span{display:block;font-size:12.5px;color:var(--mu);margin-top:4px;line-height:1.3}
 .note{font-size:13px;color:#8a8f88;margin-top:16px}
 
+/* calculadora: animación y voz */
+.cx{position:relative}
+.cr::before{content:'';position:absolute;inset:-40% -10% auto auto;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(245,199,126,.28),transparent 65%);animation:cxglow 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes cxglow{from{transform:translate(0,0) scale(1);opacity:.7}to{transform:translate(-60px,40px) scale(1.15);opacity:1}}
+.cr::after{content:'';position:absolute;top:0;bottom:0;width:120px;left:-160px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-18deg);animation:cxshine 6s ease-in-out 2s infinite;pointer-events:none}
+@keyframes cxshine{0%,70%{left:-160px}100%{left:110%}}
+.cr{overflow:hidden}.cr>*{position:relative;z-index:1}
+.cx-voice{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:10px 18px 10px 12px;border:0;border-radius:999px;cursor:pointer;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--amb);color:var(--tx);font:600 14px var(--sans);transition:.25s}
+.cx-voice:hover{background:var(--amb);color:#12241d}
+.cx-voice .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--amb);color:#12241d;font-size:13px}
+.cx-voice .wv{display:none;align-items:flex-end;gap:2px;height:14px}
+.cx-voice .wv i{width:3px;background:currentColor;border-radius:2px;animation:wv .8s ease-in-out infinite}
+.cx-voice .wv i:nth-child(2){animation-delay:.15s}.cx-voice .wv i:nth-child(3){animation-delay:.3s}.cx-voice .wv i:nth-child(4){animation-delay:.45s}
+@keyframes wv{0%,100%{height:3px}50%{height:14px}}
+.cx-voice.on .wv{display:inline-flex}
+.spk{position:relative;border-radius:14px;outline:2px solid var(--amb);outline-offset:8px;box-shadow:0 0 40px rgba(245,199,126,.3)!important;transition:outline-color .3s}
+.big.bump{animation:bump .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.cx .bars i{transform-origin:bottom;transform:scaleY(0)}
+.cx.in .bars i{transform:scaleY(1);transition:height .45s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,1.2,.4,1) calc(var(--i)*60ms + .2s)}
+.cx .cr-kpis div{opacity:0;transform:translateY(16px)}
+.cx.in .cr-kpis div{opacity:1;transform:none;transition:.6s cubic-bezier(.2,.8,.2,1) calc(var(--i)*120ms + .9s)}
+.cr-kpis div:hover{transform:translateY(-3px)!important;box-shadow:inset 0 0 0 1px var(--amb)}
+.cq{transition:box-shadow .3s,transform .3s}.cq:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--line2),0 16px 40px -20px rgba(0,0,0,.6)}
+.cq-h output.pop{animation:bump .4s cubic-bezier(.2,1.6,.4,1);display:inline-block}
+input[type=range]::-webkit-slider-thumb{animation:thumb 2.4s ease-in-out infinite}
+@keyframes thumb{0%,100%{box-shadow:0 0 14px rgba(245,199,126,.45)}50%{box-shadow:0 0 26px rgba(245,199,126,.9)}}
+@media (prefers-reduced-motion:reduce){.cr::before,.cr::after,input[type=range]::-webkit-slider-thumb{animation:none}.cx .bars i,.cx .cr-kpis div{transform:none;opacity:1}}
+
 /* proceso con columna fija */
 .proc{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
 .proc .stk{position:sticky;top:140px}
@@ -609,22 +638,23 @@ body{background:radial-gradient(1200px 800px at 80% 0%,#1c3a2e,transparent 60%),
     <div class="sh"><div class="kick rv"><i></i>Calculadora</div><h2 class="rv">¿Cuánto vale un <em>cliente sociedad</em>?</h2><p class="rv">Dos preguntas sobre tu asesoría y te enseñamos cuánto podrías facturar.</p></div>
     <div class="cx rv">
       <div class="cx-in">
-        <div class="cq">
+        <div class="cq" id="cq1">
           <div class="cq-h"><span class="cq-n">1</span><div><b>¿Cuánto cobras al mes a una sociedad?</b><small>Tu cuota media mensual</small></div><output id="qv">150 €</output></div>
           <input type="range" id="q" min="60" max="500" step="10" value="150" aria-label="Cuota media mensual por sociedad">
           <div class="qchips" data-for="q"><button type="button" data-v="100">100 €</button><button type="button" data-v="150">150 €</button><button type="button" data-v="250">250 €</button><button type="button" data-v="400">400 €</button></div>
         </div>
-        <div class="cq">
+        <div class="cq" id="cq2">
           <div class="cq-h"><span class="cq-n">2</span><div><b>¿Cuántas sociedades nuevas al mes?</b><small>Las que podrías atender</small></div><output id="nv">3</output></div>
           <input type="range" id="n" min="1" max="15" step="1" value="3" aria-label="Nuevas sociedades al mes">
           <div class="qchips" data-for="n"><button type="button" data-v="1">1</button><button type="button" data-v="3">3</button><button type="button" data-v="5">5</button><button type="button" data-v="10">10</button></div>
         </div>
       </div>
       <div class="cr">
+        <button type="button" class="cx-voice" id="cxv" hidden><span class="ic">▶</span><span class="tx">Escuchar la explicación</span><span class="wv"><i></i><i></i><i></i><i></i></span></button>
         <p class="cr-s" id="crs">Con 3 sociedades nuevas al mes a 150 €, en un año:</p>
-        <div class="cr-main"><small>Facturarás cada año</small><div class="big" id="tot">0 €</div><span>con las sociedades captadas en 12 meses</span></div>
-        <div class="cr-chart" aria-hidden="true"><div class="bars" id="bars"></div><div class="axis"><span>Mes 1</span><span>Mes 6</span><span>Mes 12</span></div></div>
-        <div class="cr-kpis">
+        <div class="cr-main" id="crm"><small>Facturarás cada año</small><div class="big" id="tot">0 €</div><span>con las sociedades captadas en 12 meses</span></div>
+        <div class="cr-chart" id="crc" aria-hidden="true"><div class="bars" id="bars"></div><div class="axis"><span>Mes 1</span><span>Mes 6</span><span>Mes 12</span></div></div>
+        <div class="cr-kpis" id="crk">
           <div><b id="ck1">36</b><span>sociedades nuevas</span></div>
           <div><b id="ck2">0 €</b><span>al mes, en el mes 12</span></div>
           <div><b id="per">0 €</b><span>al año por sociedad</span></div>
@@ -790,7 +820,7 @@ setTimeout(()=>{count($('k1'),48,1800);count($('k2'),17,1800);count($('k3'),6,18
 /* calculadora */
 let shown=0,target=0,raf;
 function anim(){shown+=(target-shown)*.12;if(Math.abs(target-shown)<1)shown=target;$('tot').textContent=fmt(shown);if(shown!==target)raf=requestAnimationFrame(anim)}
-const bars=$('bars');for(let i=1;i<=12;i++){const b=document.createElement('i');b.title='Mes '+i;bars.append(b)}
+const bars=$('bars');for(let i=1;i<=12;i++){const b=document.createElement('i');b.style.setProperty('--i',i);b.title='Mes '+i;bars.append(b)}
 function roi(){const q=+$('q').value,n=+$('n').value;[$('q'),$('n')].forEach(r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%'));
   $('qv').textContent=fmt(q);$('nv').textContent=n;$('per').textContent=fmt(q*12);$('ck1').textContent=n*12;$('ck2').textContent=fmt(q*n*12);
   $('crs').innerHTML=`Con <b>${n} ${n===1?'sociedad nueva':'sociedades nuevas'} al mes</b> a <b>${fmt(q)}</b> al mes cada una, en un año:`;
@@ -798,6 +828,28 @@ function roi(){const q=+$('q').value,n=+$('n').value;[$('q'),$('n')].forEach(r=>
   document.querySelectorAll('.qchips').forEach(c=>{const v=$(c.dataset.for).value;c.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))});
   target=q*12*n*12;cancelAnimationFrame(raf);anim()}
 $('q').oninput=roi;$('n').oninput=roi;
+document.querySelectorAll('#crk>div').forEach((d,i)=>d.style.setProperty('--i',i));
+const cxEl=document.querySelector('.cx');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){cxEl.classList.add('in');o.disconnect()}},{threshold:.25}).observe(cxEl);
+const bump=el=>{el.classList.remove('bump','pop');void el.offsetWidth;el.classList.add(el.id==='tot'?'bump':'pop')};
+['q','n'].forEach(k=>$(k).addEventListener('input',()=>{bump($(k==='q'?'qv':'nv'));bump($('tot'))}));
+document.querySelectorAll('.qchips button').forEach(b=>b.addEventListener('click',()=>{bump($(b.parentNode.dataset.for==='q'?'qv':'nv'));bump($('tot'))}));
+/* explicación con voz (síntesis del navegador) */
+(()=>{const btn=$('cxv');if(!btn||!('speechSynthesis' in window))return;btn.hidden=false;const S=window.speechSynthesis;let playing=false;
+ const LANG='es-ES';const money=v=>v.toLocaleString('es-ES')+' euros';
+ const pick=()=>{const vs=S.getVoices();return vs.find(v=>v.lang===LANG&&/female|mujer|kobieta|Google|Microsoft/i.test(v.name))||vs.find(v=>v.lang===LANG)||vs.find(v=>v.lang&&v.lang.startsWith(LANG.slice(0,2)))};
+ const clear=()=>document.querySelectorAll('.spk').forEach(e=>e.classList.remove('spk'));
+ const stop=()=>{playing=false;S.cancel();clear();btn.classList.remove('on');btn.querySelector('.ic').textContent='▶';btn.querySelector('.tx').textContent='Escuchar la explicación'};
+ btn.onclick=()=>{if(playing)return stop();const q=+$('q').value,n=+$('n').value;
+  const parts=[['cq1',`Te lo explicamos en medio minuto. Primero, lo que cobras al mes a cada sociedad: en este ejemplo, ${money(q)}.`],
+  ['cq2',`Segundo, cuántas sociedades nuevas consigues al mes: ${n}. En un año, eso son ${n*12} clientes nuevos.`],
+  ['crc',`Cada mes que pasa tienes más clientes, así que tu facturación mensual va creciendo, como ves en las barras. En el mes doce ya facturas ${money(q*n*12)} al mes.`],
+  ['crm',`Y a partir de ahí, con todas esas sociedades, facturas ${money(q*12*n*12)} cada año. Cada sociedad te deja ${money(q*12)} al año.`],
+  ['crk',`Mueve las barras con las cifras de tu asesoría y, si quieres conseguir esos clientes, reserva una llamada con nosotros.`]];
+  playing=true;btn.classList.add('on');btn.querySelector('.ic').textContent='■';btn.querySelector('.tx').textContent='Parar';S.cancel();
+  $('calculadora').scrollIntoView({behavior:'smooth',block:'center'});const v=pick();
+  parts.forEach(([id,t],k)=>{const u=new SpeechSynthesisUtterance(t);u.lang=LANG;if(v)u.voice=v;u.rate=1;u.pitch=1;
+   u.onstart=()=>{clear();const el=$(id);if(el)el.classList.add('spk')};if(k===parts.length-1)u.onend=stop;S.speak(u)});};
+ S.onvoiceschanged=()=>{};window.addEventListener('pagehide',stop)})();
 document.querySelectorAll('.qchips button').forEach(b=>b.onclick=()=>{$(b.parentNode.dataset.for).value=b.dataset.v;roi()});
 roi();shown=0;$('tot').textContent=fmt(0);
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){roi();o.disconnect()}},{threshold:.3}).observe($('calculadora'));
