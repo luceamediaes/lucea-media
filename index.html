@@ -562,24 +562,6 @@ body{background:radial-gradient(1200px 800px at 80% 0%,#1c3a2e,transparent 60%),
 .qzf.show{opacity:1;transform:none;pointer-events:auto}
 body.qz-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.qzf.show,.qz-open{animation:none}}
-
-/* Formulario propio (igual que .pl) */
-.lmf{padding:34px 32px;border-radius:28px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
-.lmf label{display:block;font:500 14px var(--sans);color:var(--mu);margin-bottom:16px}
-.lmf input,.lmf textarea{display:block;width:100%;margin-top:7px;padding:14px 16px;border-radius:14px;border:0;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line2);color:var(--tx);font:400 16px var(--sans);resize:vertical}
-.lmf input:focus,.lmf textarea:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--amb)}
-.lmf button{border:0;cursor:pointer;margin-top:6px}.lmf button[disabled]{opacity:.6;cursor:wait}
-.lmf .lmhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.lmck{display:flex!important;gap:10px;align-items:flex-start;font-size:13px!important;line-height:1.5;color:var(--mu)}
-.lmck input{width:18px!important;height:18px;flex:none;margin:2px 0 0!important;padding:0!important;accent-color:var(--amb)}
-.lmck a{color:var(--amb2)}
-.lmconsent{font-size:12.5px;color:var(--mu);margin:18px 0 0;line-height:1.5;max-width:none}
-.lmerr{padding:12px 16px;border-radius:14px;background:rgba(201,138,122,.12);color:#e6b3a6;font-size:14px;margin-bottom:16px}
-.lmerr a{color:inherit}
-.lmok{text-align:center;padding:40px 10px}.lmok span{display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;background:var(--amb);color:#12241d;font-size:26px;font-weight:700}.lmok h3{font-size:40px;margin:18px 0 8px}.lmok p{color:var(--mu);margin:0 auto!important;font-size:16px!important}
-.form.rv{background:#0f1d17;padding:0;min-height:0}
-.form .lmf{background:none}
-.qzq-f .lmf{padding:0;box-shadow:none;background:none}
 </style>
 </head>
 <body>
@@ -875,19 +857,23 @@ body.qz-lock{overflow:hidden}
       <ul class="rv"><li>Contactos en exclusiva para tu despacho</li><li>Especializados en asesorías y gestorías</li><li>Campañas y web en un solo equipo</li><li>Informes claros cada mes</li></ul>
     </div>
     <div class="form rv">
-<form class="lmf" data-lmf="contacto" novalidate>
-        <div class="lmok" hidden><span>✓</span><h3>¡Gracias!</h3><p>Mensaje enviado. Te escribimos en 24 horas.</p></div>
-        <div class="lmfields">
-          <div class="lmerr" hidden>No se ha podido enviar. Inténtalo de nuevo o escríbenos a <a href="mailto:luceamediaes@gmail.com">luceamediaes@gmail.com</a>.</div>
-          <label>Nombre y apellidos<input required name="name" autocomplete="name" placeholder="Tu nombre"></label>
-          <label>Email<input required type="email" name="email" autocomplete="email" placeholder="tu@asesoria.es"></label>
-          <label>Teléfono<input name="phone" type="tel" autocomplete="tel" placeholder="+34 ..."></label>
-          <label>Mensaje<textarea name="message" rows="4" placeholder="Cuéntanos un poco sobre tu asesoría y los clientes que buscas..."></textarea></label>
-          <input class="lmhp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="lmck"><input type="checkbox" name="consent" required> <span>Acepto recibir comunicaciones de Lucea Media España sobre mi solicitud. He leído la <a href="politica-de-privacidad.html" target="_blank">Política de privacidad</a>.</span></label>
-          <button class="btn pri" type="submit">Hablemos <span class="ar">→</span></button>
-        </div>
-      </form>
+<iframe
+  src="https://links.luceamedia.pl/widget/form/d2p3m1nQQKCB7zFtfqcv"
+  style="width:100%;height:833px;border:none;border-radius:8px"
+  id="inline-d2p3m1nQQKCB7zFtfqcv"
+  title="Contacto - Lucea Media España"
+  data-layout="{'id':'INLINE'}"
+  data-trigger-type="alwaysShow"
+  data-activation-type="alwaysActivated"
+  data-deactivation-type="neverDeactivate"
+  data-form-name="Contacto - Lucea Media España"
+  data-height="833"
+  data-layout-iframe-id="inline-d2p3m1nQQKCB7zFtfqcv"
+  data-form-id="d2p3m1nQQKCB7zFtfqcv"
+  data-cookie-consent="true"
+  data-cookie-consent-provider="auto"
+></iframe>
+<script src="https://links.luceamedia.pl/js/form_embed.js"></script>
     </div>
   </div>
 </section>
@@ -1100,21 +1086,6 @@ f.addEventListener('submit',async ev=>{ev.preventDefault();const err=document.ge
  catch(x){console.error(x);err.textContent='No se ha podido enviar la opinión. Inténtalo de nuevo o escríbenos a luceamediaes@gmail.com';err.hidden=false}
  finally{btn.disabled=false;btn.innerHTML=lb}})})();
 </script>
-<script>
-/* Formularios propios: envían a /api/contacto, que lo pasa al formulario de GoHighLevel */
-function lmBind(f){if(!f||f.dataset.b)return;f.dataset.b=1;
- var err=f.querySelector('.lmerr'),btn=f.querySelector('button[type=submit]');
- f.addEventListener('submit',function(e){e.preventDefault();if(!f.reportValidity())return;err.hidden=true;
-  var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.consent=!!f.consent.checked;
-  d.message=[f.dataset.msg||'',d.message||''].filter(Boolean).join('\n\n');d.page=location.href;
-  btn.disabled=true;var l=btn.innerHTML;btn.textContent='Enviando...';
-  fetch('/api/contacto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){if(!r.ok)throw 0;
-   f.querySelector('.lmfields').hidden=true;f.querySelector('.lmok').hidden=false;
-   if(f.dataset.lmf==='contacto'){window.fbq&&fbq('track','Lead',{content_name:'Formulario de contacto – asesorías'})}
-   dispatchEvent(new CustomEvent('lm-sent',{detail:f.dataset.lmf}))
-  }).catch(function(){err.hidden=false}).then(function(){btn.disabled=false;btn.innerHTML=l})})}
-document.querySelectorAll('form[data-lmf]').forEach(lmBind);
-</script>
 <div class="qzm" id="qzm" role="dialog" aria-modal="true" aria-label="Cuestionario" aria-hidden="true">
   <div class="qzm-bg" data-qz-close></div>
   <div class="qzm-p">
@@ -1124,7 +1095,7 @@ document.querySelectorAll('form[data-lmf]').forEach(lmBind);
 </div>
 <button type="button" class="qzf" id="qzf" data-quiz aria-label="Abrir el cuestionario"><span class="qzf-d"></span>Cuestionario · 60 s<b>¿Cuántos clientes ganarías?</b></button>
 <script>
-/* Cuestionario ES: 4 preguntas; al final, formulario propio que envía a GoHighLevel con las respuestas en «Mensaje» */
+/* Cuestionario ES: 4 preguntas en la web; al final, el formulario de contacto de GoHighLevel con las respuestas ya escritas en «Mensaje» */
 (function(){var m=document.getElementById('qzm'),f=document.getElementById('qzf'),body=document.getElementById('qzBody'),bar=document.getElementById('qzBar');if(!m)return;
 var Q=[
  ['¿Qué clientes quieres conseguir sobre todo?',['Autónomos','Sociedades (SL)','Constitución de sociedades / paso de autónomo a SL','Clientes de todo tipo']],
@@ -1139,7 +1110,7 @@ function render(){bar.style.width=(step/Q.length*100)+'%';
   body.querySelectorAll('.qzq-o button').forEach(function(b){b.onclick=function(){A[step]=q[1][+b.dataset.i];b.classList.add('on');setTimeout(function(){step++;render()},220)}});
  }else{
   var msg='Cuestionario web (luceamedia.es):\n'+Q.map(function(q,i){return '• '+q[0]+' '+A[i]}).join('\n');
-  body.innerHTML='<div class="qzq qzq-f"><div class="qzq-n">Último paso</div><h4>¿Dónde te enviamos <em>el cálculo</em>?</h4><p>Déjanos tus datos y te escribimos en 24 horas. Tus respuestas ya van incluidas.</p><form class="lmf" data-lmf="cuestionario" novalidate>        <div class="lmok" hidden><span>✓</span><h3>¡Gracias!</h3><p>Mensaje enviado. Te escribimos en 24 horas.</p></div>        <div class="lmfields">          <div class="lmerr" hidden>No se ha podido enviar. Inténtalo de nuevo o escríbenos a <a href="mailto:luceamediaes@gmail.com">luceamediaes@gmail.com</a>.</div>          <label>Nombre y apellidos<input required name="name" autocomplete="name" placeholder="Tu nombre"></label>          <label>Email<input required type="email" name="email" autocomplete="email" placeholder="tu@asesoria.es"></label>          <label>Teléfono<input name="phone" type="tel" autocomplete="tel" placeholder="+34 ..."></label>          <input class="lmhp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">          <label class="lmck"><input type="checkbox" name="consent" required> <span>Acepto recibir comunicaciones de Lucea Media España sobre mi solicitud. He leído la <a href="politica-de-privacidad.html" target="_blank">Política de privacidad</a>.</span></label>          <button class="btn pri" type="submit">Enviar <span class="ar">→</span></button>        </div>      </form></div><button type="button" class="qzq-back">← Atrás</button>';body.querySelector('form').dataset.msg=msg;lmBind(body.querySelector('form'));
+  body.innerHTML='<div class="qzq qzq-f"><div class="qzq-n">Último paso</div><h4>¿Dónde te enviamos <em>el cálculo</em>?</h4><p>Déjanos tus datos y te escribimos en 24 horas. Tus respuestas ya van incluidas.</p><iframe title="Contacto - Lucea Media España" src="https://links.luceamedia.pl/widget/form/d2p3m1nQQKCB7zFtfqcv?mensaje='+encodeURIComponent(msg)+'"></iframe></div><button type="button" class="qzq-back">← Atrás</button>';
  }
  var bk=body.querySelector('.qzq-back');if(bk)bk.onclick=function(){step--;render()};
  body.scrollTop=0;m.querySelector('.qzm-b').scrollTop=0}
@@ -1152,7 +1123,7 @@ var KEY='lucea_quiz_done',done=false;try{done=localStorage.getItem(KEY)==='1'}ca
 function upd(){var cm=document.querySelector('.cm.fixed');f.classList.toggle('show',!done&&!m.classList.contains('open')&&!cm)}
 function finish(){done=true;try{localStorage.setItem(KEY,'1')}catch(e){}upd();
  var c=document.querySelector('.qz-main');if(c)c.innerHTML='<h3>¡Gracias! <em>Cuestionario enviado.</em></h3><p style="margin:0;color:var(--mu)">Te escribimos en 24 horas.</p>'}
-addEventListener('lm-sent',function(e){if(e.detail==='cuestionario'){window.fbq&&fbq('track','Lead',{content_name:'Cuestionario – asesorías'});finish()}});
+addEventListener('message',function(e){if(e.origin==='https://links.luceamedia.pl'&&Array.isArray(e.data)&&e.data[0]==='set-sticky-contacts'&&step>=Q.length&&m.classList.contains('open')){window.fbq&&fbq('track','Lead',{content_name:'Cuestionario – asesorías'});finish()}});
 if(done)finish();setTimeout(upd,1200);setInterval(upd,700);
 })();
 </script>
