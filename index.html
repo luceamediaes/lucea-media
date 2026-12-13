@@ -522,6 +522,46 @@ body{background:radial-gradient(1200px 800px at 80% 0%,#1c3a2e,transparent 60%),
 .opf .opcons a{color:var(--amb)}
 .operr{padding:12px 16px;border-radius:14px;background:rgba(201,138,122,.12);color:#e6b3a6;font-size:14px;margin-bottom:16px}
 .opok{text-align:center;padding:40px 10px}.opok span{display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;background:var(--amb);color:#12241d;font-size:26px;font-weight:700}.opok h3{font-size:40px;margin:18px 0 8px}.opok p{color:var(--mu)}
+
+/* Quiz 60 s (ES) */
+.qz{max-width:880px;margin:34px auto 0}
+.qz-card{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:28px;padding:30px;border-radius:28px;background:linear-gradient(160deg,rgba(245,199,126,.10),rgba(255,255,255,.02) 55%);box-shadow:inset 0 0 0 1px var(--line2),0 30px 80px -40px var(--glow)}
+.qz-steps{display:grid;gap:10px}
+.qz-steps div{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line);color:var(--tx);font:500 15px var(--sans)}
+.qz-steps span{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--amb);color:#12241d;font:700 13px var(--sans)}
+.qz-main{display:flex;flex-direction:column;justify-content:center;gap:16px}
+.qz-main h3{margin:0;font:400 40px/1.05 var(--serif);color:var(--tx)}
+.qz-badges{display:flex;flex-wrap:wrap;gap:8px}.qz-badges span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line2);color:#c9c6bf;font:500 13px var(--sans)}
+.qz-open{align-self:flex-start;animation:qzp 2.4s ease-in-out infinite}
+@keyframes qzp{0%,100%{box-shadow:0 0 0 0 rgba(245,199,126,.45),0 10px 40px -10px rgba(245,199,126,.6)}60%{box-shadow:0 0 0 14px rgba(245,199,126,0),0 10px 40px -10px rgba(245,199,126,.6)}}
+@media(max-width:760px){.qz-card{grid-template-columns:1fr;padding:22px}.qz-main h3{font-size:32px}}
+.qzm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;visibility:hidden;opacity:0;transition:opacity .3s,visibility 0s .3s}
+.qzm.open{visibility:visible;opacity:1;transition:opacity .3s}
+.qzm:not(.open),.qzm:not(.open) *{visibility:hidden!important;pointer-events:none!important}
+.qzm-bg{position:absolute;inset:0;background:rgba(5,8,7,.72);backdrop-filter:blur(8px)}
+.qzm-p{position:relative;width:min(640px,100%);max-height:92vh;display:flex;flex-direction:column;border-radius:26px;background:var(--s1);box-shadow:inset 0 0 0 1px var(--line2),0 40px 120px -20px rgba(0,0,0,.8),0 0 80px -30px var(--glow);transform:translateY(24px) scale(.97);transition:transform .4s var(--e)}
+.qzm.open .qzm-p{transform:none}
+.qzm-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 12px 20px}
+.qzm-x{width:38px;height:38px;border:0;border-radius:50%;cursor:pointer;background:rgba(255,255,255,.06);color:var(--tx);font-size:16px}.qzm-x:hover{background:var(--amb);color:#12241d}
+.qzm-b{padding:4px 22px 24px;overflow:auto}
+.qzq-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin-bottom:20px;overflow:hidden}.qzq-bar i{display:block;height:100%;width:0;background:var(--amb);transition:width .4s var(--e)}
+.qzq-n{font:500 13px var(--sans);color:var(--mu);margin-bottom:8px}
+.qzq h4{margin:0 0 18px;font:400 30px/1.1 var(--serif);color:var(--tx)}
+.qzq-o{display:grid;gap:10px}
+.qzq-o button{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;border:0;border-radius:14px;cursor:pointer;text-align:left;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line2);color:var(--tx);font:500 16px var(--sans);transition:background .2s,box-shadow .2s}
+.qzq-o button:before{content:'';flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--mu)}
+.qzq-o button:hover,.qzq-o button.on{background:rgba(245,199,126,.10);box-shadow:inset 0 0 0 1px var(--amb)}
+.qzq-o button.on:before{box-shadow:inset 0 0 0 5px var(--amb)}
+.qzq-back{margin-top:16px;border:0;background:none;color:var(--mu);font:500 14px var(--sans);cursor:pointer;padding:6px 0}.qzq-back:hover{color:var(--tx)}
+.qzq-f p{margin:0 0 14px;color:var(--mu);font-size:15px}
+.qzq-f iframe{display:block;width:100%;height:780px;border:0;border-radius:12px}
+.qzf{position:fixed;left:20px;bottom:22px;z-index:150;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 18px 12px 34px;border:0;border-radius:18px;cursor:pointer;background:rgba(13,15,20,.82);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(245,199,126,.45),0 16px 40px -14px rgba(0,0,0,.7);color:var(--amb2);font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;text-align:left;opacity:0;transform:translateY(30px);pointer-events:none;transition:opacity .4s,transform .5s var(--e)}
+.qzf b{color:var(--tx);font:500 15px var(--sans);letter-spacing:0;text-transform:none}
+.qzf-d{position:absolute;left:16px;top:50%;width:9px;height:9px;margin-top:-4px;border-radius:50%;background:var(--amb);animation:qzd 1.8s infinite}
+@keyframes qzd{0%{box-shadow:0 0 0 0 var(--glow)}70%{box-shadow:0 0 0 10px rgba(245,199,126,0)}}
+.qzf.show{opacity:1;transform:none;pointer-events:auto}
+body.qz-lock{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.qzf.show,.qz-open{animation:none}}
 </style>
 </head>
 <body>
@@ -706,6 +746,24 @@ body{background:radial-gradient(1200px 800px at 80% 0%,#1c3a2e,transparent 60%),
         </div>
         <div class="note">Cálculo orientativo, no una promesa de resultados. El coste por contacto depende de tu zona, tu oferta y la época del año; lo afinamos contigo en la llamada.</div>
         <a class="btn pri cx-cta" href="#contacto">Calculemos tu caso <span class="ar">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="quiz" style="padding-top:60px">
+  <div class="wrap">
+    <div class="sh"><div class="kick rv"><i></i>Cuestionario · 60 segundos</div><h2 class="rv">Descubre cuántos <em>clientes nuevos</em> puede conseguir tu despacho.</h2><p class="sub rv">4 preguntas cortas. Te respondemos en 24 horas.</p></div>
+    <div class="qz rv">
+      <div class="qz-card">
+        <div class="qz-steps">
+          <div><span>1</span>Respondes 4 preguntas</div><div><span>2</span>Nos dejas tu contacto</div><div><span>3</span>Calculamos el potencial de tu despacho</div><div><span>4</span>Te escribimos en 24 h</div>
+        </div>
+        <div class="qz-main">
+          <div class="qz-badges"><span>⏱ 60 segundos</span><span>✦ Gratis</span><span>✉ Respuesta en 24 h</span></div>
+          <h3>¿Listo? <em>Empezamos.</em></h3>
+          <button type="button" class="btn pri qz-open" data-quiz>Empezar el cuestionario <span class="ar">→</span></button>
+        </div>
       </div>
     </div>
   </div>
@@ -1027,6 +1085,47 @@ f.addEventListener('submit',async ev=>{ev.preventDefault();const err=document.ge
   if(!r.ok)throw new Error('opiniones '+r.status);document.getElementById('opFields').hidden=true;document.getElementById('opOk').hidden=false}
  catch(x){console.error(x);err.textContent='No se ha podido enviar la opinión. Inténtalo de nuevo o escríbenos a luceamediaes@gmail.com';err.hidden=false}
  finally{btn.disabled=false;btn.innerHTML=lb}})})();
+</script>
+<div class="qzm" id="qzm" role="dialog" aria-modal="true" aria-label="Cuestionario" aria-hidden="true">
+  <div class="qzm-bg" data-qz-close></div>
+  <div class="qzm-p">
+    <div class="qzm-h"><span class="kick"><i></i>Cuestionario · 60 segundos</span><button type="button" class="qzm-x" data-qz-close aria-label="Cerrar">✕</button></div>
+    <div class="qzm-b"><div class="qzq-bar"><i id="qzBar"></i></div><div id="qzBody"></div></div>
+  </div>
+</div>
+<button type="button" class="qzf" id="qzf" data-quiz aria-label="Abrir el cuestionario"><span class="qzf-d"></span>Cuestionario · 60 s<b>¿Cuántos clientes ganarías?</b></button>
+<script>
+/* Cuestionario ES: 4 preguntas en la web; al final, el formulario de contacto de GoHighLevel con las respuestas ya escritas en «Mensaje» */
+(function(){var m=document.getElementById('qzm'),f=document.getElementById('qzf'),body=document.getElementById('qzBody'),bar=document.getElementById('qzBar');if(!m)return;
+var Q=[
+ ['¿Qué clientes quieres conseguir sobre todo?',['Autónomos','Sociedades (SL)','Constitución de sociedades / paso de autónomo a SL','Clientes de todo tipo']],
+ ['¿Cuántos clientes nuevos al mes quieres conseguir?',['1–3','3–5','5–10','Más de 10']],
+ ['¿Ya haces publicidad en internet?',['No','Sí, por mi cuenta','Sí, con una agencia, pero sin resultados','Sí, funciona y quiero crecer']],
+ ['¿Cuándo quieres empezar?',['Ahora mismo','En el próximo mes','De momento solo estoy mirando']]];
+var A=[],step=0;
+function esc(t){return t.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function render(){bar.style.width=(step/Q.length*100)+'%';
+ if(step<Q.length){var q=Q[step];
+  body.innerHTML='<div class="qzq"><div class="qzq-n">Pregunta '+(step+1)+' de '+Q.length+'</div><h4>'+esc(q[0])+'</h4><div class="qzq-o">'+q[1].map(function(o,i){return '<button type="button" data-i="'+i+'"'+(A[step]===o?' class="on"':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'+(step?'<button type="button" class="qzq-back">← Atrás</button>':'')+'</div>';
+  body.querySelectorAll('.qzq-o button').forEach(function(b){b.onclick=function(){A[step]=q[1][+b.dataset.i];b.classList.add('on');setTimeout(function(){step++;render()},220)}});
+ }else{
+  var msg='Cuestionario web (luceamedia.es):\n'+Q.map(function(q,i){return '• '+q[0]+' '+A[i]}).join('\n');
+  body.innerHTML='<div class="qzq qzq-f"><div class="qzq-n">Último paso</div><h4>¿Dónde te enviamos <em>el cálculo</em>?</h4><p>Déjanos tus datos y te escribimos en 24 horas. Tus respuestas ya van incluidas.</p><iframe title="Contacto - Lucea Media España" src="https://links.luceamedia.pl/widget/form/d2p3m1nQQKCB7zFtfqcv?mensaje='+encodeURIComponent(msg)+'"></iframe></div><button type="button" class="qzq-back">← Atrás</button>';
+ }
+ var bk=body.querySelector('.qzq-back');if(bk)bk.onclick=function(){step--;render()};
+ body.scrollTop=0;m.querySelector('.qzm-b').scrollTop=0}
+function open(e){e&&e.preventDefault();render();m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.classList.add('qz-lock');f.classList.remove('show')}
+function close(){m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.classList.remove('qz-lock');upd()}
+document.querySelectorAll('[data-quiz]').forEach(function(b){b.addEventListener('click',open)});
+m.querySelectorAll('[data-qz-close]').forEach(function(b){b.addEventListener('click',close)});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open'))close()});
+var KEY='lucea_quiz_done',done=false;try{done=localStorage.getItem(KEY)==='1'}catch(e){}
+function upd(){var cm=document.querySelector('.cm.fixed');f.classList.toggle('show',!done&&!m.classList.contains('open')&&!cm)}
+function finish(){done=true;try{localStorage.setItem(KEY,'1')}catch(e){}upd();
+ var c=document.querySelector('.qz-main');if(c)c.innerHTML='<h3>¡Gracias! <em>Cuestionario enviado.</em></h3><p style="margin:0;color:var(--mu)">Te escribimos en 24 horas.</p>'}
+addEventListener('message',function(e){if(e.origin==='https://links.luceamedia.pl'&&Array.isArray(e.data)&&e.data[0]==='set-sticky-contacts'&&step>=Q.length&&m.classList.contains('open')){window.fbq&&fbq('track','Lead',{content_name:'Cuestionario – asesorías'});finish()}});
+if(done)finish();setTimeout(upd,1200);setInterval(upd,700);
+})();
 </script>
 </body>
 </html>
