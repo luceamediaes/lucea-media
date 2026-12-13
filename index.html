@@ -580,6 +580,10 @@ body.qz-lock{overflow:hidden}
 .form.rv{background:#0f1d17;padding:0;min-height:0}
 .form .lmf{background:none}
 .qzq-f .lmf{padding:0;box-shadow:none;background:none}
+.exs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ex{display:flex;flex-direction:column;gap:14px;padding:40px;border-radius:32px;background:linear-gradient(135deg,rgba(245,199,126,.12),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px var(--line)}
+.ex .kick{align-self:flex-start}.ex h3{font:400 clamp(30px,3.2vw,44px)/1.05 var(--serif);margin:6px 0 0}.ex p{color:var(--mu);margin:0}.ex .adm{margin-top:auto}
+@media(max-width:980px){.exs{grid-template-columns:1fr}.ex{padding:28px 22px}}
 </style>
 </head>
 <body>
@@ -588,7 +592,7 @@ body.qz-lock{overflow:hidden}
 
 <header><div class="bar" id="bar">
   <a class="logo" href="#inicio"><b></b>Lucea Media</a>
-  <nav class="links" id="links"><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#paquetes">Paquetes</a><a href="#nosotros">Nosotros</a><a href="#opiniones" id="navOp" hidden>Opiniones</a><a href="#contacto">Contacto</a></nav>
+  <nav class="links" id="links"><a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#quiz">Cuestionario</a><a href="#paquetes">Paquetes</a><a href="#nosotros">Nosotros</a><a href="#opiniones" id="navOp" hidden>Opiniones</a><a href="#contacto">Contacto</a></nav>
   <div class="lang" aria-label="País"><span class="on">ES</span><a href="https://www.luceamedia.pl/" hreflang="pl" title="Lucea Media Polska">PL</a></div>
   <a class="btn pri" href="https://api.leadconnectorhq.com/widget/booking/J47klrLIP7jcQ3rkrOHu" target="_blank" rel="noopener">Reservar llamada</a>
   <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
@@ -671,39 +675,32 @@ body.qz-lock{overflow:hidden}
   </div>
 </section>
 
-<section class="s" id="verifactu" style="padding-top:20px">
+<section class="s" id="ejemplos" style="padding-top:20px">
   <div class="wrap">
-    <div class="vf rv">
-      <div>
+    <div class="sh"><div class="kick rv"><i></i>Ejemplos de campañas</div><h2 class="rv">Temas que <em>traen sociedades</em>.</h2><p class="sub rv">Anunciamos tu asesoría en las dudas que las empresas ya tienen.</p></div>
+    <div class="exs">
+      <div class="ex rv">
         <div class="kick"><i></i>Verifactu y factura electrónica</div>
-        <h2>Las empresas tienen dudas. <em>Tu despacho, las respuestas.</em></h2>
-        <p>Muchas empresas no saben qué hacer con Verifactu. Convertimos esa duda en contactos para tu despacho.</p>
-        <ul><li>Anuncios con el nombre de tu asesoría</li><li>Plazos oficiales siempre al día</li></ul>
+        <h3>Las empresas tienen dudas. <em>Tu despacho, las respuestas.</em></h3>
+        <p>Muchas empresas aún no saben qué hacer con Verifactu.</p>
+        <div class="adm" aria-label="Ejemplo de anuncio">
+          <div class="hd"><div class="av">TA</div><div><b>Tu Asesoría</b><small>Publicidad · ejemplo</small></div></div>
+          <div>¿Tu software de facturación está preparado para Verifactu? Te lo revisamos gratis.</div>
+          <div class="img">¿Tu SL está lista para <em>Verifactu?</em></div>
+          <div class="cta"><span style="background:none;padding:0;color:#555;font-weight:400">tuasesoria.es</span><span>Revisar</span></div>
+        </div>
       </div>
-      <div class="adm" aria-label="Ejemplo de anuncio">
-        <div class="hd"><div class="av">TA</div><div><b>Tu Asesoría</b><small>Publicidad · ejemplo</small></div></div>
-        <div>¿Tu software de facturación está preparado? Te revisamos gratis si tu empresa cumple con Verifactu.</div>
-        <div class="img">¿Tu SL está lista para <em>Verifactu?</em></div>
-        <div class="cta"><span style="background:none;padding:0;color:#555;font-weight:400">tuasesoria.es</span><span>Pedir revisión</span></div>
+      <div class="ex rv" style="--d:.1s">
+        <div class="kick"><i></i>Impuesto sobre Sociedades</div>
+        <h3>Cada año, un tipo distinto. <em>Cada año, una pregunta.</em></h3>
+        <p>Muchas SL no saben qué tipo les toca este año.</p>
+        <div class="adm" aria-label="Ejemplo de anuncio">
+          <div class="hd"><div class="av">TA</div><div><b>Tu Asesoría</b><small>Publicidad · ejemplo</small></div></div>
+          <div>¿Pagas el 25 % y podrías pagar menos? Lo revisamos para tu sociedad.</div>
+          <div class="img">¿Qué tipo paga <em>tu sociedad?</em></div>
+          <div class="cta"><span style="background:none;padding:0;color:#555;font-weight:400">tuasesoria.es</span><span>Revisar</span></div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="tipos" style="padding-top:20px">
-  <div class="wrap rates">
-    <div class="rv">
-      <div class="kick"><i></i>Impuesto sobre Sociedades</div>
-      <h2>Cada año, un tipo distinto. <em>Cada año, una pregunta.</em></h2>
-      <p>El tipo baja cada año hasta 2029 y muchas SL no saben cuál les toca. Lanzamos campañas que responden esa duda con el nombre de tu asesoría.</p>
-    </div>
-    <div class="rv" style="--d:.1s">
-      <div class="rt">
-        <div class="rr"><span class="pc">25%</span><div><b>Tipo general</b><small>10 M€ o más</small></div></div>
-        <div class="rr hl"><span class="pc">23%</span><div><b>Pymes</b><small>Menos de 10 M€</small></div></div>
-        <div class="rr hl"><span class="pc">19–21%</span><div><b>Microempresas</b><small>Menos de 1 M€</small></div></div>
-      </div>
-      <p class="rnote">Orientativo, ejercicios de 2026 (Ley 7/2024).</p>
     </div>
   </div>
 </section>
